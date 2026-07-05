@@ -1,7 +1,12 @@
 'use client'
 
-import { useState, useCallback } from 'react'
-import { motion, useMotionValue, useTransform, animate, type PanInfo } from 'framer-motion'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { EffectCards } from 'swiper/modules'
+import type { Swiper as SwiperType } from 'swiper'
+import 'swiper/css'
+import 'swiper/css/effect-cards'
 import { SearchBar } from '@/components/shared/SearchBar'
 import {
   RiShieldCheckLine, RiStarFill, RiLockLine, RiHeart3Fill,
@@ -40,47 +45,11 @@ const profiles = [
   },
 ]
 
-// position config for each stack slot: 0 = top, 1 = mid, 2 = back
-const stackPos = [
-  { scale: 1,    y: 0,  rotate: 0,  zIndex: 30 },
-  { scale: 0.93, y: 14, rotate: -4, zIndex: 20 },
-  { scale: 0.86, y: 28, rotate: 5,  zIndex: 10 },
-]
-
 export function HeroSection() {
-  // order[0] is the top card's profile index
-  const [order, setOrder] = useState([0, 1, 2])
-  const [swiping, setSwiping] = useState(false)
-
-  const x = useMotionValue(0)
-  const likeOpacity  = useTransform(x, [20,  80],  [0, 1])
-  const nopeOpacity  = useTransform(x, [-80, -20], [1, 0])
-
-  const handleDragEnd = useCallback(
-    async (_: unknown, info: PanInfo) => {
-      if (swiping) return
-      if (Math.abs(info.offset.x) > 80 || Math.abs(info.velocity.x) > 500) {
-        setSwiping(true)
-        const dir = info.offset.x > 0 ? 1 : -1
-        // fly card off screen
-        await animate(x, dir * 700, { duration: 0.28, ease: [0.4, 0, 1, 1] })
-        // reset x before state update so the recycled card doesn't flash at 700
-        x.set(0)
-        setOrder(prev => {
-          const [first, ...rest] = prev
-          return [...rest, first]
-        })
-        setSwiping(false)
-      } else {
-        // snap back
-        animate(x, 0, { type: 'spring', stiffness: 420, damping: 28 })
-      }
-    },
-    [x, swiping],
-  )
+  const [activeIndex, setActiveIndex] = useState(0)
 
   return (
-    <section className="relative overflow-hidden bg-white pt-24 pb-20 lg:pt-32 lg:pb-28">
+    <section className="relative overflow-hidden bg-white pt-24 pb-20 lg:pt-28 lg:pb-24">
       {/* Ambient blobs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full bg-plum-100 opacity-70 blur-3xl" />
@@ -154,31 +123,23 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* ── Right: swipeable card stack ── */}
+          {/* ── Right: swipeable card stack (Swiper EffectCards) ── */}
           <div className="flex relative h-[560px] items-center justify-center">
 
-            {/* Card stack — each card has a stable key = profile index */}
             <div className="relative w-[280px] h-[440px]">
-              {/* Render back→mid→top in DOM order (top card rendered last = on top) */}
-              {[...order].reverse().map((profileIdx, revI) => {
-                const posIdx  = order.length - 1 - revI  // 0=top, 1=mid, 2=back
-                const isTop   = posIdx === 0
-                const pos     = stackPos[posIdx]
-                const profile = profiles[profileIdx]
-
-                return (
-                  <motion.div
-                    key={profileIdx}
-                    animate={{ scale: pos.scale, y: pos.y, rotate: pos.rotate }}
-                    style={isTop ? { x, zIndex: pos.zIndex } : { zIndex: pos.zIndex }}
-                    drag={isTop && !swiping ? 'x' : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.8}
-                    onDragEnd={isTop ? handleDragEnd : undefined}
-                    transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                    className={`absolute inset-0 rounded-3xl overflow-hidden select-none ${
-                      isTop ? 'cursor-grab active:cursor-grabbing shadow-velvet-xl' : ''
-                    }`}
+              <Swiper
+                effect="cards"
+                grabCursor
+                rewind
+                cardsEffect={{ slideShadows: false, perSlideOffset: 10, perSlideRotate: 4 }}
+                modules={[EffectCards]}
+                onSlideChange={(swiper: SwiperType) => setActiveIndex(swiper.activeIndex)}
+                className="h-full w-full"
+              >
+                {profiles.map(profile => (
+                  <SwiperSlide
+                    key={profile.name}
+                    className="!rounded-3xl !overflow-hidden select-none shadow-velvet-xl"
                   >
                     {/* Photo */}
                     <img
@@ -190,77 +151,54 @@ export function HeroSection() {
                     {/* Gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-plum-950/88 via-plum-950/10 to-transparent" />
 
-                    {/* Top-card-only overlays: status bar + LIKE/NOPE stamps */}
-                    {isTop && (
-                      <>
-                        {/* LIKE stamp */}
-                        <motion.div
-                          style={{ opacity: likeOpacity }}
-                          className="pointer-events-none absolute top-8 left-4 rounded-xl border-[3px] border-emerald-400 px-3 py-1 -rotate-12 bg-white/10 backdrop-blur-sm"
-                        >
-                          <span className="text-sm font-black text-emerald-400 tracking-[0.15em] uppercase">Like</span>
-                        </motion.div>
+                    {/* Status bar */}
+                    <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
+                      <div className="flex items-center gap-1.5 rounded-full bg-black/30 backdrop-blur-sm px-3 py-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
+                        <span className="text-[10px] font-medium text-champagne-200/90">Online now</span>
+                      </div>
+                      <div className="rounded-full bg-black/30 backdrop-blur-sm p-1.5">
+                        <RiVerifiedBadgeFill className="h-4 w-4 text-rosegold-400" />
+                      </div>
+                    </div>
 
-                        {/* NOPE stamp */}
-                        <motion.div
-                          style={{ opacity: nopeOpacity }}
-                          className="pointer-events-none absolute top-8 right-4 rounded-xl border-[3px] border-red-400 px-3 py-1 rotate-12 bg-white/10 backdrop-blur-sm"
-                        >
-                          <span className="text-sm font-black text-red-400 tracking-[0.15em] uppercase">Nope</span>
-                        </motion.div>
-
-                        {/* Status bar */}
-                        <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-                          <div className="flex items-center gap-1.5 rounded-full bg-black/30 backdrop-blur-sm px-3 py-1">
-                            <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
-                            <span className="text-[10px] font-medium text-champagne-200/90">Online now</span>
-                          </div>
-                          <div className="rounded-full bg-black/30 backdrop-blur-sm p-1.5">
-                            <RiVerifiedBadgeFill className="h-4 w-4 text-rosegold-400" />
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    {/* Profile footer — visible on top 2 slots */}
-                    {posIdx <= 1 && (
-                      <div className="absolute bottom-0 inset-x-0 p-5">
-                        <p className="text-base font-bold text-champagne-100 mb-1">
-                          {profile.name}, {profile.age}
-                        </p>
-                        <div className="flex items-center gap-1.5 mb-3">
-                          <RiMapPinLine className="h-3 w-3 text-rosegold-400" />
-                          <span className="text-xs text-champagne-200/70">{profile.city}, Nigeria</span>
-                          <div className="flex items-center gap-0.5 ml-auto">
-                            {[1, 2, 3, 4, 5].map(i => (
-                              <RiStarFill key={i} className="h-2.5 w-2.5 text-rosegold-400" />
-                            ))}
-                          </div>
-                        </div>
-                        <div className="flex gap-1.5">
-                          {profile.tags.map(tag => (
-                            <span
-                              key={tag}
-                              className="text-[9px] font-medium rounded-full bg-plum-700/60 border border-plum-600/30 px-2 py-0.5 text-champagne-200/70"
-                            >
-                              {tag}
-                            </span>
+                    {/* Profile footer */}
+                    <div className="absolute bottom-0 inset-x-0 p-5">
+                      <p className="text-base font-bold text-champagne-100 mb-1">
+                        {profile.name}, {profile.age}
+                      </p>
+                      <div className="flex items-center gap-1.5 mb-3">
+                        <RiMapPinLine className="h-3 w-3 text-rosegold-400" />
+                        <span className="text-xs text-champagne-200/70">{profile.city}, Nigeria</span>
+                        <div className="flex items-center gap-0.5 ml-auto">
+                          {[1, 2, 3, 4, 5].map(i => (
+                            <RiStarFill key={i} className="h-2.5 w-2.5 text-rosegold-400" />
                           ))}
                         </div>
                       </div>
-                    )}
-                  </motion.div>
-                )
-              })}
+                      <div className="flex gap-1.5">
+                        {profile.tags.map(tag => (
+                          <span
+                            key={tag}
+                            className="text-[9px] font-medium rounded-full bg-plum-700/60 border border-plum-600/30 px-2 py-0.5 text-champagne-200/70"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
 
               {/* Swipe hint + progress dots */}
-              <div className="absolute -bottom-9 inset-x-0 flex flex-col items-center gap-2">
+              <div className="absolute -bottom-9 inset-x-0 flex flex-col items-center gap-2 z-10">
                 <div className="flex items-center gap-2">
                   {profiles.map((_, i) => (
                     <div
                       key={i}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        order[0] === i ? 'w-5 bg-rosegold-500' : 'w-1.5 bg-plum-200'
+                        activeIndex === i ? 'w-5 bg-rosegold-500' : 'w-1.5 bg-plum-200'
                       }`}
                     />
                   ))}
