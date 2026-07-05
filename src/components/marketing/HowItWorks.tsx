@@ -8,7 +8,7 @@ const steps = [
     step: '01',
     icon: RiSearchLine,
     title: 'Browse & Discover',
-    description: 'Explore verified companion profiles. Filter by city, service type, and availability to find your perfect match.',
+    description: 'Explore Verified escort profiles. Filter by city, service type, and availability to find your perfect match.',
     numColor: 'text-plum-100',
   },
   {
@@ -22,14 +22,14 @@ const steps = [
     step: '03',
     icon: RiSecurePaymentLine,
     title: 'Pay Securely via Escrow',
-    description: 'Payment is held safely by Paystack escrow. The companion only receives funds after your experience is confirmed complete.',
+    description: 'Payment is held safely by Paystack escrow. The candidate only receives funds after your experience is confirmed complete.',
     numColor: 'text-plum-100',
   },
   {
     step: '04',
     icon: RiHeartLine,
     title: 'Enjoy & Review',
-    description: 'Meet your companion and enjoy the experience. Leave a review to help others and maintain platform quality.',
+    description: 'Meet your candidate and enjoy the experience. Leave a review to help others and maintain platform quality.',
     numColor: 'text-plum-100',
   },
 ]

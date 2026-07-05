@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
@@ -10,25 +11,30 @@ interface LogoProps {
   className?: string
 }
 
-const iconDimensions = {
-  sm: 'h-7 w-7 rounded-lg',
-  md: 'h-9 w-9 rounded-xl',
-  lg: 'h-14 w-14 rounded-2xl',
+// /public/logo/velvet-logo.svg + velvet-dark.svg both bundle the diamond icon
+// and the "VELVET NIGERIA" wordmark into one 240x60 file — velvet-logo.svg has
+// dark (#2D1B3D) text for light backgrounds, velvet-dark.svg has light
+// (#F5ECD7) text for dark backgrounds. velvet-icon.svg (52x52) is icon-only
+// and carries its own plum-950 tile background, so it works on either.
+const wordmarkDimensions = {
+  sm: { width: 110, height: 28 },
+  md: { width: 150, height: 38 },
+  lg: { width: 220, height: 55 },
 }
 
-const iconLetterSize = {
-  sm: 'text-xs',
-  md: 'text-sm',
-  lg: 'text-xl',
+const iconSize = {
+  sm: 28,
+  md: 36,
+  lg: 56,
 }
 
-const wordmarkSize = {
+const textSize = {
   sm: 'text-sm leading-none',
   md: 'text-lg leading-none',
   lg: 'text-2xl leading-none',
 }
 
-const wordmarkTheme = {
+const textTheme = {
   light: 'text-plum-900',
   dark: 'text-champagne-100',
 }
@@ -41,56 +47,39 @@ export function Logo({
   href,
   className,
 }: LogoProps) {
-  const iconCls = cn(
-    'bg-gradient-rosegold flex items-center justify-center flex-shrink-0',
-    iconDimensions[size],
-    size === 'lg' && 'shadow-[0_0_40px_rgba(201,149,107,0.3)]',
-  )
+  // The generated wordmark files bake in "NIGERIA" — a custom label (e.g.
+  // AdminSidebar's "Admin") can't be substituted into a static SVG, so those
+  // fall back to a plain text mark instead of the real logo file.
+  if (variant !== 'icon' && label !== 'Nigeria') {
+    const mark = (
+      <span className={cn('font-bold', textSize[size], textTheme[theme])}>
+        Velvet <span className="text-rosegold-500">{label}</span>
+      </span>
+    )
+    return href ? (
+      <Link href={href} className={className}>{mark}</Link>
+    ) : (
+      <div className={className}>{mark}</div>
+    )
+  }
 
-  // Icon-only — className applies directly to the icon box so mx-auto works
   if (variant === 'icon') {
-    if (href) {
-      return (
-        <Link href={href} className={cn(iconCls, className)}>
-          <span className={cn('font-black text-plum-950', iconLetterSize[size])}>V</span>
-        </Link>
-      )
-    }
-    return (
-      <div className={cn(iconCls, className)}>
-        <span className={cn('font-black text-plum-950', iconLetterSize[size])}>V</span>
-      </div>
+    const px = iconSize[size]
+    const img = <Image src="/logo/velvet-icon.svg" alt="Velvet Nigeria" width={px} height={px} />
+    return href ? (
+      <Link href={href} className={className}>{img}</Link>
+    ) : (
+      <div className={className}>{img}</div>
     )
   }
 
-  const wordmark = (
-    <span className={cn('font-bold', wordmarkSize[size], wordmarkTheme[theme])}>
-      Velvet <span className="text-rosegold-500">{label}</span>
-    </span>
-  )
+  const { width, height } = wordmarkDimensions[size]
+  const src = theme === 'light' ? '/logo/velvet-logo.svg' : '/logo/velvet-dark.svg'
+  const img = <Image src={src} alt="Velvet Nigeria" width={width} height={height} />
 
-  const inner = (
-    <>
-      {variant === 'full' && (
-        <div className={iconCls}>
-          <span className={cn('font-black text-plum-950', iconLetterSize[size])}>V</span>
-        </div>
-      )}
-      {wordmark}
-    </>
-  )
-
-  if (href) {
-    return (
-      <Link href={href} className={cn('flex items-center gap-2', className)}>
-        {inner}
-      </Link>
-    )
-  }
-
-  return (
-    <div className={cn('flex items-center gap-2', className)}>
-      {inner}
-    </div>
+  return href ? (
+    <Link href={href} className={className}>{img}</Link>
+  ) : (
+    <div className={className}>{img}</div>
   )
 }

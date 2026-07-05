@@ -21,11 +21,11 @@ async function getEscort(username: string): Promise<any> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params
   const escort = await getEscort(username)
-  if (!escort) return { title: 'Companion Not Found' }
+  if (!escort) return { title: 'Cadidate Not Found' }
   const user = escort.user as { name: string }
   return {
-    title: `${user.name} — Velvet Nigeria Companion`,
-    description: escort.tagline ?? `Book ${user.name} on Velvet Nigeria. Verified companion based in ${escort.city}.`,
+    title: `${user.name} — Velvet Nigeria Escort`,
+    description: escort.tagline ?? `Book ${user.name} on Velvet Nigeria. Verified escort based in ${escort.city}.`,
   }
 }
 
@@ -198,7 +198,7 @@ export default async function EscortPublicProfile({ params }: Props) {
             <div>
               <p className="font-semibold text-champagne-100 mb-1">Escrow Protected</p>
               <p className="text-sm text-champagne-200/60 leading-relaxed">
-                Your payment is held securely by Paystack and only released to the companion after your experience is complete. You have full protection.
+                Your payment is held securely by Paystack and only released to the candidate after your experience is complete. You have full protection.
               </p>
             </div>
           </div>

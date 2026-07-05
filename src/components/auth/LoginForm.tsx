@@ -176,7 +176,7 @@ export function LoginForm() {
         </Link>
       </p>
       <p className="text-center text-sm text-plum-500">
-        Are you a companion?{' '}
+        Are you an Escort?{' '}
         <Link href="/become-an-escort" className="font-medium text-rosegold-500 hover:text-rosegold-600 underline underline-offset-2">
           Join as escort
         </Link>

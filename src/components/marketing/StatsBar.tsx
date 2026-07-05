@@ -42,7 +42,7 @@ function Counter({
 }
 
 const stats = [
-  { to: 250, suffix: '+', label: 'Verified Companions' },
+  { to: 250, suffix: '+', label: 'Verified Escorts' },
   { to: 1250, suffix: '+', label: 'Happy Clients' },
   { to: 5, prefix: '₦', suffix: 'M+', label: 'Secured in Transactions' },
   { to: 4.75, suffix: '★', label: 'Average Platform Rating', decimals: 1 },

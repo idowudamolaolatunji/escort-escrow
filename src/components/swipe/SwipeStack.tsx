@@ -64,13 +64,13 @@ export function SwipeStack({ escorts, onLoadMore, onLikedChange }: SwipeStackPro
           </div>
           <h3 className="text-xl font-bold text-plum-900 mb-1">You&apos;ve seen everyone!</h3>
           <p className="text-sm text-plum-400 leading-relaxed">
-            Check back later — new companions join every day.
+            Check back later — new escorts join every day.
           </p>
           {liked.size > 0 && (
             <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-rosegold-500/10 border border-rosegold-200 px-4 py-2">
               <RiHeartFill className="h-4 w-4 text-rosegold-500" />
               <span className="text-sm font-semibold text-rosegold-600">
-                {liked.size} companion{liked.size > 1 ? 's' : ''} liked
+                {liked.size} escort{liked.size > 1 ? 's' : ''} liked
               </span>
             </div>
           )}

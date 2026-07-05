@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 
 interface Props { params: Promise<{ escortId: string }> }
 
-export const metadata: Metadata = { title: 'Book Companion' }
+export const metadata: Metadata = { title: 'Book Candidate' }
 
 export default async function OrderPage({ params }: Props) {
   const session = await auth()

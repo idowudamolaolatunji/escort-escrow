@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
+import { Logo } from '@/components/shared/Logo'
 
 export const metadata: Metadata = {
   title: {
@@ -33,9 +33,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="absolute inset-0 bg-gradient-to-t from-plum-950/90 via-plum-950/25 to-transparent" />
 
         {/* Logo */}
-        <Link href="/" className="relative z-10">
-          <Image src="/logo/velvet-dark.svg" alt="Velvet Nigeria" width={140} height={40} priority />
-        </Link>
+        <Logo href="/" variant="full" theme="dark" size="lg" className="relative z-10" />
 
         {/* Quote + trust stats */}
         <div className="relative z-10 space-y-6">
@@ -77,9 +75,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex-1 flex flex-col items-center justify-center bg-champagne-50 px-6 py-12 lg:px-12 lg:overflow-y-auto">
 
         {/* Mobile-only logo */}
-        <Link href="/" className="mb-8 lg:hidden">
-          <Image src="/logo/velvet-logo.svg" alt="Velvet Nigeria" width={120} height={36} priority />
-        </Link>
+        <Logo href="/" variant="full" theme="light" size="md" className="mb-8 lg:hidden" />
 
         <div className="w-full max-w-md">
           {children}

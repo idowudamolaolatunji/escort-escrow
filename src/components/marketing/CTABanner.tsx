@@ -36,11 +36,11 @@ export function CTABanner() {
               <h2 className="text-3xl sm:text-4xl font-bold text-champagne-100 mb-4 leading-tight">
                 Become a Velvet<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-rosegold-400 to-rosegold-300">
-                  Companion
+                  Escort
                 </span>
               </h2>
               <p className="text-champagne-200/60 leading-relaxed mb-8 max-w-md">
-                Join hundreds of verified companions earning on their own terms across Nigeria. Full control, secure payments, and a platform that works for you.
+                Join hundreds of Verified escorts earning on their own terms across Nigeria. Full control, secure payments, and a platform that works for you.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3">

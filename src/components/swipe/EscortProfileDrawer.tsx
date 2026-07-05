@@ -221,7 +221,7 @@ export function EscortProfileDrawer({ escort, onClose }: EscortProfileDrawerProp
             <div className="flex items-center gap-3 rounded-xl bg-plum-900/5 border border-plum-100 p-4">
               <RiShieldCheckLine className="h-5 w-5 text-rosegold-500 flex-shrink-0" />
               <p className="text-xs text-plum-500 leading-relaxed">
-                Payment is held in escrow and only released to the companion after your experience is complete.
+                Payment is held in escrow and only released to the Candidate after your experience is complete.
               </p>
             </div>
 

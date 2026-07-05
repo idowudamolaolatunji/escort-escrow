@@ -23,7 +23,7 @@ export default function ClientBookingsPage() {
     <div className="mx-auto max-w-3xl px-4 sm:px-6 py-8">
       <div className="mb-7">
         <h1 className="text-xl font-bold text-plum-950">My Bookings</h1>
-        <p className="text-sm text-plum-400 mt-0.5">Track all your companion bookings</p>
+        <p className="text-sm text-plum-400 mt-0.5">Track all your escort bookings</p>
       </div>
 
       {isLoading ? (
@@ -38,13 +38,13 @@ export default function ClientBookingsPage() {
             <RiInboxLine className="h-8 w-8 text-plum-300" />
           </div>
           <p className="text-base font-semibold text-plum-700 mb-1">No bookings yet</p>
-          <p className="text-sm text-plum-400 mb-6">Discover companions and make your first booking.</p>
+          <p className="text-sm text-plum-400 mb-6">Discover Escorts and make your first booking.</p>
           <Link
             href="/discover"
             className="inline-flex items-center gap-2 rounded-xl bg-plum-900 px-6 py-2.5 text-sm font-bold text-champagne-100 hover:bg-plum-800 transition-all"
           >
             <RiCompassDiscoverFill className="h-4 w-4" />
-            Discover Companions
+            Discover Escorts
           </Link>
         </div>
       ) : (

@@ -68,13 +68,13 @@ export default function NotFound() {
             className="flex items-center gap-2 rounded-xl bg-rosegold-500 px-6 py-3 text-sm font-semibold text-plum-950 hover:bg-rosegold-400 transition-all w-full sm:w-auto justify-center shadow-[0_4px_24px_rgba(201,149,107,0.25)]"
           >
             <RiCompassDiscoverFill className="h-4 w-4" />
-            Find Companions
+            Find Escorts
           </Link>
         </div>
 
         {/* Footer note */}
         <p className="mt-12 text-xs text-plum-600">
-          Velvet Nigeria &mdash; Premium Companion Experiences
+          Velvet Nigeria &mdash; Premium Escort Experiences
         </p>
       </div>
     </div>
