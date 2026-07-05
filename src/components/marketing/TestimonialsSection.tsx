@@ -6,7 +6,7 @@ import { RiStarFill, RiDoubleQuotesL } from 'react-icons/ri'
 const testimonials = [
   {
     initial: 'E',
-    name: 'Emeka O.',
+    name: 'Emeka',
     city: 'Lagos',
     service: 'Overnight Stay',
     rating: 5,
@@ -14,16 +14,16 @@ const testimonials = [
   },
   {
     initial: 'T',
-    name: 'Tunde A.',
+    name: 'Tunde',
     city: 'Abuja',
-    service: 'Weekend Getaway',
+    service: 'Weekend Stay',
     rating: 5,
     text: "Thorough verification, professional companions, zero surprises. I met exactly the person I expected. Velvet is a cut above every alternative I've tried.",
   },
   {
     initial: 'C',
     name: 'Chidi N.',
-    city: 'Port Harcourt',
+    city: 'Calabar',
     service: 'Short Time',
     rating: 5,
     text: "Clean platform, fully discreet billing, and genuine companions. Exactly what this market has been missing. My first booking was flawless from start to finish.",
@@ -69,9 +69,9 @@ export function TestimonialsSection() {
 
               {/* Author */}
               <div className="flex items-center gap-3 pt-5 border-t border-plum-100">
-                <div className="h-10 w-10 rounded-full bg-gradient-to-br from-plum-700 to-plum-500 flex items-center justify-center flex-shrink-0">
+                {/* <div className="h-10 w-10 rounded-full bg-gradient-to-br from-plum-700 to-plum-500 flex items-center justify-center flex-shrink-0">
                   <span className="text-sm font-bold text-white">{t.initial}</span>
-                </div>
+                </div> */}
                 <div>
                   <p className="text-sm font-bold text-plum-900">{t.name}</p>
                   <p className="text-xs text-plum-500">

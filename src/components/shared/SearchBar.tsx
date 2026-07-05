@@ -15,7 +15,7 @@ const CATEGORIES = [
   { value: '', label: 'All Services' },
   { value: 'short-time', label: 'Short Time' },
   { value: 'overnight', label: 'Overnight' },
-  { value: 'weekend-getaway', label: 'Weekend Getaway' },
+  { value: 'weekend-getaway', label: 'Weekend' },
 ]
 
 export function SearchBar() {

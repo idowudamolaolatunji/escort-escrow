@@ -9,7 +9,6 @@ const steps = [
     icon: RiSearchLine,
     title: 'Browse & Discover',
     description: 'Explore verified companion profiles. Filter by city, service type, and availability to find your perfect match.',
-    iconBg: 'bg-plum-900',
     numColor: 'text-plum-100',
   },
   {
@@ -17,7 +16,6 @@ const steps = [
     icon: RiCalendarLine,
     title: 'Book Your Experience',
     description: 'Choose your preferred date, time, and location. Add special requests and review the booking summary.',
-    iconBg: 'bg-rosegold-500',
     numColor: 'text-rosegold-100',
   },
   {
@@ -25,7 +23,6 @@ const steps = [
     icon: RiSecurePaymentLine,
     title: 'Pay Securely via Escrow',
     description: 'Payment is held safely by Paystack escrow. The companion only receives funds after your experience is confirmed complete.',
-    iconBg: 'bg-plum-700',
     numColor: 'text-plum-100',
   },
   {
@@ -33,7 +30,6 @@ const steps = [
     icon: RiHeartLine,
     title: 'Enjoy & Review',
     description: 'Meet your companion and enjoy the experience. Leave a review to help others and maintain platform quality.',
-    iconBg: 'bg-plum-900',
     numColor: 'text-plum-100',
   },
 ]
@@ -72,7 +68,7 @@ export function HowItWorks() {
                 )}
 
                 {/* Icon circle */}
-                <div className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-xl ${s.iconBg} shadow-velvet mb-5`}>
+                <div className={`bg-rosegold-500/50 relative z-10 flex h-12 w-12 items-center justify-center rounded-xl shadow-velvet mb-5`}>
                   <Icon className="h-5 w-5 text-white" />
                 </div>
 

@@ -35,7 +35,7 @@ const categories = [
   },
   {
     icon: RiSunLine,
-    name: 'Weekend Getaway',
+    name: 'Weekend',
     slug: 'weekend-getaway',
     description: 'A full weekend retreat. Travel, luxury, and exclusive hookup tailored for you.',
     duration: '2 – 3 days',
@@ -55,7 +55,7 @@ export function CategoriesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-sm font-semibold text-rosegold-500 uppercase tracking-widest mb-3">Our Services</p>
+          <p className="text-sm font-semibold text-rosegold-500 uppercase tracking-widest mb-3">Available Services</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-plum-950 mb-4">
             Choose Your Experience
           </h2>

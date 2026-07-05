@@ -8,7 +8,7 @@ export default function Loading() {
                 size="40"
                 stroke="3"
                 speed="1"
-                color="#308041"
+                color="#C9956B"
             />
         </div>
     )
@@ -21,7 +21,7 @@ export function LoadingMini() {
             size="15"
             stroke="1.5"
             speed="1"
-            color="#308041"
+            color="#C9956B"
         />
     )
 }
