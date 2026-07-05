@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533" fill="none">
+  <defs>
+    <linearGradient id="card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A2460"/>
+      <stop offset="100%" stop-color="#2D1B3D"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="533" fill="url(#card-bg)" rx="16"/>
+  <circle cx="200" cy="200" r="70" fill="#C9956B" opacity="0.2"/>
+  <circle cx="200" cy="180" r="40" fill="#C9956B" opacity="0.3"/>
+  <ellipse cx="200" cy="260" rx="65" ry="40" fill="#C9956B" opacity="0.15"/>
+  <rect x="80" y="380" width="240" height="12" rx="6" fill="#F5ECD7" opacity="0.6"/>
+  <rect x="120" y="404" width="160" height="8" rx="4" fill="#C9956B" opacity="0.5"/>
+  <rect x="100" y="430" width="60" height="20" rx="10" fill="#C9956B" opacity="0.3"/>
+  <rect x="170" y="430" width="80" height="20" rx="10" fill="#E8C5C5" opacity="0.2"/>
+  <rect x="260" y="430" width="50" height="20" rx="10" fill="#C9956B" opacity="0.3"/>
+</svg>

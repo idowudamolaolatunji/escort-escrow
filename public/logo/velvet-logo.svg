@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <!-- Diamond icon mark -->
+  <g transform="translate(0, 4)">
+    <polygon points="26,2 46,26 26,50 6,26" fill="#C9956B" opacity="0.15"/>
+    <polygon points="26,8 42,26 26,44 10,26" fill="none" stroke="#C9956B" stroke-width="2"/>
+    <polygon points="26,16 36,26 26,36 16,26" fill="#C9956B"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="58" y="35" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" fill="#2D1B3D" letter-spacing="3">VELVET</text>
+  <text x="59" y="50" font-family="Georgia, serif" font-size="9" font-weight="400" fill="#C9956B" letter-spacing="6">NIGERIA</text>
+</svg>

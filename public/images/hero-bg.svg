@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#4A2460"/>
+      <stop offset="60%" stop-color="#2D1B3D"/>
+      <stop offset="100%" stop-color="#0F0A14"/>
+    </radialGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9956B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#C9956B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <ellipse cx="960" cy="400" rx="600" ry="400" fill="url(#glow1)"/>
+  <!-- Decorative diamond patterns -->
+  <polygon points="960,100 1010,200 960,300 910,200" fill="#C9956B" opacity="0.08"/>
+  <polygon points="200,500 240,560 200,620 160,560" fill="#C9956B" opacity="0.06"/>
+  <polygon points="1700,300 1730,350 1700,400 1670,350" fill="#C9956B" opacity="0.06"/>
+  <polygon points="400,200 430,250 400,300 370,250" fill="#E8C5C5" opacity="0.04"/>
+  <polygon points="1500,700 1540,760 1500,820 1460,760" fill="#E8C5C5" opacity="0.04"/>
+</svg>
