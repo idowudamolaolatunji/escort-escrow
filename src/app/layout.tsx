@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
-import './globals.css'
 import { Providers } from '@/components/shared/Providers'
 import { Toaster } from 'sonner'
-import { TopProgressBar } from '@/components/shared/TopProgressBar'
+import NextTopLoader from "nextjs-toploader";
+import './globals.css'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <body className="min-h-screen bg-champagne-50 font-poppins antialiased">
-        <TopProgressBar />
+        <NextTopLoader color="#C9956B" showSpinner={false} />
         <Providers>
           {children}
           <Toaster

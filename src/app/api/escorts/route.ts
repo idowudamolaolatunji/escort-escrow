@@ -22,9 +22,9 @@ export async function GET(req: NextRequest) {
     if (city) filter.city = { $regex: city, $options: 'i' }
     if (featured) filter.isFeatured = true
 
-    const sortOrder = sortParam === 'newest'
-      ? { createdAt: -1 as const }
-      : { isFeatured: -1 as const, rating: -1 as const, totalBookings: -1 as const }
+    const sortOrder: Record<string, 1 | -1> = sortParam === 'newest'
+      ? { createdAt: -1 }
+      : { isFeatured: -1, rating: -1, totalBookings: -1 }
 
     const escorts = await Escort.find(filter)
       .populate('user', 'name profilePhoto isActive')
